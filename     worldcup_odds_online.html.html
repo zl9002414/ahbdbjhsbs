@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>世界杯盘口看板</title>
+  <style>
+    :root{
+      --bg:#07111f; --panel:#101b2d; --panel2:#0b1525; --text:#eef5ff; --muted:#95a7bf;
+      --line:#22334d; --accent:#4cc9f0; --ok:#56d364; --warn:#ffd166; --bad:#ff6b6b;
+      --shadow: 0 16px 40px rgba(0,0,0,.32);
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",Arial,sans-serif;background:radial-gradient(circle at top,#122748 0%,#07111f 38%,#050913 100%);color:var(--text);}
+    .wrap{max-width:980px;margin:0 auto;padding:18px 14px 44px;}
+    .hero{padding:18px 16px 14px;border:1px solid rgba(76,201,240,.22);background:linear-gradient(135deg,rgba(76,201,240,.14),rgba(16,27,45,.88));border-radius:22px;box-shadow:var(--shadow);}
+    h1{margin:0;font-size:25px;letter-spacing:.3px}.sub{color:var(--muted);font-size:13px;margin-top:8px;line-height:1.55}.pillrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.pill{font-size:12px;color:#d8ecff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:6px 9px}.grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:13px}@media(min-width:780px){.grid{grid-template-columns:1.1fr .9fr}}
+    .card{background:rgba(16,27,45,.92);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+    label{display:block;color:#c7d5e9;font-size:13px;margin:10px 0 6px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.input,select{width:100%;border:1px solid #2b3f5d;background:#091526;color:var(--text);border-radius:12px;padding:12px 11px;font-size:15px;outline:none}.input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(76,201,240,.13)}
+    .col{flex:1;min-width:135px}.btn{border:0;border-radius:13px;padding:12px 13px;background:linear-gradient(135deg,#4cc9f0,#4361ee);color:white;font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 10px 22px rgba(67,97,238,.23)}.btn.secondary{background:#15243a;color:#dbeaff;border:1px solid #2c4466;box-shadow:none}.btn.ghost{background:transparent;color:#dbeaff;border:1px solid #2c4466;box-shadow:none}.btn:disabled{opacity:.55;cursor:not-allowed}.checks{display:flex;gap:10px;flex-wrap:wrap}.check{display:flex;align-items:center;gap:7px;background:#0a1628;border:1px solid #243855;border-radius:999px;padding:8px 10px;font-size:13px;color:#d8e6f7}.check input{accent-color:#4cc9f0}.status{margin-top:10px;padding:10px 11px;border-radius:13px;background:#091526;border:1px solid #20334e;color:#c9d7ea;font-size:13px;line-height:1.45}.status.ok{border-color:rgba(86,211,100,.45);color:#d9ffdf}.status.warn{border-color:rgba(255,209,102,.55);color:#ffe8a3}.status.bad{border-color:rgba(255,107,107,.55);color:#ffd0d0}.toolbar{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:14px 0 9px}.count{font-size:13px;color:var(--muted)}
+    .match{background:rgba(12,22,39,.95);border:1px solid #203451;border-radius:18px;margin:12px 0;overflow:hidden}.matchHead{padding:13px 13px 10px;background:linear-gradient(135deg,rgba(255,255,255,.04),rgba(255,255,255,.01));border-bottom:1px solid #203451}.teams{font-size:17px;font-weight:800;line-height:1.35}.meta{font-size:12px;color:var(--muted);margin-top:7px;display:flex;gap:8px;flex-wrap:wrap}.best{padding:11px 13px;border-bottom:1px solid #203451}.best h3,.book h3{margin:0 0 8px;font-size:13px;color:#d9eaff}.oddsGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px}.oddBox{background:#071426;border:1px solid #1e314c;border-radius:13px;padding:9px}.oddName{font-size:12px;color:#b7c7dc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.oddPrice{font-size:20px;font-weight:900;margin-top:4px}.oddPoint{font-size:12px;color:#f7d794;margin-left:3px}.book{padding:11px 13px}.book + .book{border-top:1px solid #172841}.bookTitle{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;font-weight:800;margin-bottom:8px}.updated{font-size:11px;color:var(--muted);font-weight:500}.market{margin:9px 0 0}.marketName{font-size:12px;color:#8fb4e8;margin-bottom:6px}.miniOdds{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:7px}.empty{padding:28px 14px;text-align:center;color:var(--muted);border:1px dashed #2b405d;border-radius:18px;background:rgba(16,27,45,.45);line-height:1.6}.small{font-size:12px;color:var(--muted);line-height:1.55}.kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#071426;border:1px solid #203451;border-radius:7px;padding:2px 5px;color:#dbeaff}.hidden{display:none!important}.divider{height:1px;background:#213652;margin:12px 0}.link{color:#8ce6ff;text-decoration:none}.notice{font-size:12px;line-height:1.55;color:#bfd0e4;background:#081524;border:1px solid #203451;border-radius:14px;padding:10px;margin-top:10px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <h1>⚽ 世界杯盘口看板</h1>
+      <div class="sub">输入你的 The Odds API Key 后，可以查看实时/近期比赛赔率。只做数据查看，不保证覆盖所有博彩公司，也不提供盈利建议。</div>
+      <div class="pillrow">
+        <span class="pill">胜平负 h2h</span><span class="pill">让球 spreads</span><span class="pill">大小球 totals</span><span class="pill">手机网页</span>
+      </div>
+    </section>
+
+    <div class="grid">
+      <section class="card">
+        <label>API Key</label>
+        <input id="apiKey" class="input" type="password" autocomplete="off" placeholder="粘贴 The Odds API Key" />
+        <div class="row" style="margin-top:8px">
+          <button id="toggleKey" class="btn ghost" type="button">显示/隐藏</button>
+          <button id="loadSports" class="btn secondary" type="button">获取可用足球赛事</button>
+        </div>
+        <label>赛事 Sport Key</label>
+        <select id="sportKey">
+          <option value="soccer_fifa_world_cup">soccer_fifa_world_cup｜FIFA World Cup</option>
+          <option value="soccer_uefa_champs_league">soccer_uefa_champs_league｜欧冠</option>
+          <option value="soccer_epl">soccer_epl｜英超</option>
+          <option value="soccer_spain_la_liga">soccer_spain_la_liga｜西甲</option>
+          <option value="soccer_germany_bundesliga">soccer_germany_bundesliga｜德甲</option>
+          <option value="soccer_italy_serie_a">soccer_italy_serie_a｜意甲</option>
+        </select>
+        <label>博彩公司地区</label>
+        <div class="row">
+          <select id="regions" class="col">
+            <option value="us">us｜美国</option>
+            <option value="uk">uk｜英国</option>
+            <option value="eu" selected>eu｜欧洲</option>
+            <option value="au">au｜澳洲</option>
+            <option value="us,uk,eu">us,uk,eu｜多地区</option>
+          </select>
+          <select id="oddsFormat" class="col">
+            <option value="decimal" selected>decimal｜小数赔率</option>
+            <option value="american">american｜美式赔率</option>
+          </select>
+        </div>
+        <label>盘口市场</label>
+        <div class="checks">
+          <label class="check"><input type="checkbox" value="h2h" checked /> 胜平负</label>
+          <label class="check"><input type="checkbox" value="spreads" checked /> 让球</label>
+          <label class="check"><input type="checkbox" value="totals" checked /> 大小球</label>
+        </div>
+        <div class="row" style="margin-top:13px">
+          <button id="fetchOdds" class="btn" type="button">拉取真实盘口</button>
+          <button id="demo" class="btn secondary" type="button">看演示</button>
+        </div>
+        <div class="notice">提示：纯前端网页会在你的浏览器里请求 API。不要把写死了密钥的网页公开分享；本页面默认不保存密钥。</div>
+      </section>
+
+      <section class="card">
+        <label>筛选</label>
+        <input id="filter" class="input" placeholder="输入球队或博彩公司，比如 Brazil / Bet365" />
+        <label>自动刷新</label>
+        <div class="row">
+          <select id="autoRefresh" class="col">
+            <option value="0" selected>关闭</option>
+            <option value="30">每 30 秒</option>
+            <option value="60">每 1 分钟</option>
+            <option value="180">每 3 分钟</option>
+            <option value="300">每 5 分钟</option>
+          </select>
+          <button id="stopRefresh" class="btn secondary col" type="button">停止刷新</button>
+        </div>
+        <div id="status" class="status">准备好了。先输入 API Key，然后点“拉取真实盘口”。</div>
+        <div class="divider"></div>
+        <div class="small">
+          <b>常见问题</b><br>
+          1. 没数据：可能该赛事当前不在 API 覆盖/开盘期，点“获取可用足球赛事”看真实 sport key。<br>
+          2. 让球/大小球为空：足球某些地区或公司可能只给胜平负。<br>
+          3. 报 401/403：Key 错误或额度/权限问题。<br>
+          4. 报网络/CORS：需要用后端或 Cloudflare Worker 做中转。
+        </div>
+      </section>
+    </div>
+
+    <div class="toolbar">
+      <div class="count" id="count">暂无数据</div>
+      <button id="copyUrl" class="btn ghost" type="button">复制当前 API 地址</button>
+    </div>
+    <main id="results"><div class="empty">还没有盘口数据。输入 Key 后拉取，或先点“看演示”。</div></main>
+  </div>
+
+<script>
+const $ = (id)=>document.getElementById(id);
+const state = { raw: [], endpoint: '', timer: null, lastFetch: null };
+
+function markets(){
+  return [...document.querySelectorAll('.check input:checked')].map(x=>x.value).join(',') || 'h2h';
+}
+function apiUrl(){
+  const key = $('apiKey').value.trim();
+  const sport = $('sportKey').value.trim();
+  const params = new URLSearchParams({
+    apiKey: key,
+    regions: $('regions').value,
+    markets: markets(),
+    oddsFormat: $('oddsFormat').value,
+    dateFormat: 'iso'
+  });
+  return `https://api.the-odds-api.com/v4/sports/${encodeURIComponent(sport)}/odds?${params.toString()}`;
+}
+function safeUrl(url){
+  return url.replace(/apiKey=([^&]+)/,'apiKey=YOUR_API_KEY');
+}
+function setStatus(msg, type=''){
+  const el = $('status'); el.className = 'status ' + type; el.innerHTML = msg;
+}
+function fmtTime(iso){
+  if(!iso) return '';
+  const d = new Date(iso);
+  return d.toLocaleString('zh-CN',{weekday:'short',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'});
+}
+function marketCn(key){
+  return {h2h:'胜平负',spreads:'让球',totals:'大小球',outrights:'冠军/期货'}[key] || key;
+}
+function priceText(v){ return v === undefined || v === null ? '-' : v; }
+function norm(s){return String(s||'').toLowerCase();}
+
+function bestByMarket(event){
+  const best = {};
+  for(const bm of event.bookmakers || []){
+    for(const mk of bm.markets || []){
+      for(const o of mk.outcomes || []){
+        const point = o.point === undefined ? '' : ` ${o.point}`;
+        const key = `${mk.key}|${o.name}${point}`;
+        if(!best[key] || Number(o.price) > Number(best[key].price)){
+          best[key] = { market: mk.key, name: o.name, price: o.price, point: o.point, book: bm.title };
+        }
+      }
+    }
+  }
+  return Object.values(best).sort((a,b)=>a.market.localeCompare(b.market) || a.name.localeCompare(b.name));
+}
+
+function eventMatchesFilter(ev, q){
+  if(!q) return true;
+  const hay = [ev.home_team, ev.away_team, ev.sport_title, ...(ev.bookmakers||[]).map(b=>b.title)].join(' ').toLowerCase();
+  return hay.includes(q.toLowerCase());
+}
+
+function render(data){
+  const q = $('filter').value.trim();
+  const filtered = (data||[]).filter(ev=>eventMatchesFilter(ev,q));
+  $('count').textContent = filtered.length ? `显示 ${filtered.length} 场 / 原始 ${data.length} 场` : `没有匹配结果 / 原始 ${data.length} 场`;
+  if(!filtered.length){
+    $('results').innerHTML = '<div class="empty">没有找到匹配的比赛或盘口。换个地区、市场，或清空筛选再试。</div>';
+    return;
+  }
+  $('results').innerHTML = filtered.map(ev=>{
+    const best = bestByMarket(ev);
+    const bestHtml = best.length ? `<section class="best"><h3>最佳赔率汇总</h3><div class="oddsGrid">${best.slice(0,12).map(o=>`<div class="oddBox"><div class="oddName">${marketCn(o.market)}｜${o.name}${o.point!==undefined?` <span class="oddPoint">${o.point}</span>`:''}</div><div class="oddPrice">${priceText(o.price)}</div><div class="oddName">${o.book}</div></div>`).join('')}</div></section>` : '<section class="best"><div class="small">这场暂时没有盘口。</div></section>';
+    const books = (ev.bookmakers||[]).map(bm=>`
+      <section class="book">
+        <div class="bookTitle"><span>${bm.title}</span><span class="updated">更新 ${fmtTime(bm.last_update)}</span></div>
+        ${(bm.markets||[]).map(mk=>`
+          <div class="market">
+            <div class="marketName">${marketCn(mk.key)}</div>
+            <div class="miniOdds">${(mk.outcomes||[]).map(o=>`<div class="oddBox"><div class="oddName">${o.name}${o.point!==undefined?` <span class="oddPoint">${o.point}</span>`:''}</div><div class="oddPrice">${priceText(o.price)}</div></div>`).join('')}</div>
+          </div>
+        `).join('')}
+      </section>
+    `).join('');
+    return `<article class="match">
+      <header class="matchHead">
+        <div class="teams">${ev.away_team || '客队'} <span style="color:#7e91a9">vs</span> ${ev.home_team || '主队'}</div>
+        <div class="meta"><span>${fmtTime(ev.commence_time)}</span><span>${ev.sport_title || ev.sport_key || ''}</span><span>${(ev.bookmakers||[]).length} 家公司</span></div>
+      </header>
+      ${bestHtml}
+      ${books || '<section class="book"><div class="small">没有博彩公司数据。</div></section>'}
+    </article>`;
+  }).join('');
+}
+
+async function fetchOdds(){
+  const key = $('apiKey').value.trim();
+  if(!key){ setStatus('请先输入你的 The Odds API Key。', 'warn'); return; }
+  const url = apiUrl(); state.endpoint = url;
+  setStatus(`正在拉取：<span class="kbd">${safeUrl(url)}</span>`);
+  $('fetchOdds').disabled = true;
+  try{
+    const res = await fetch(url);
+    const text = await res.text();
+    let json; try{ json = JSON.parse(text); }catch{ json = text; }
+    if(!res.ok){
+      const msg = typeof json === 'object' ? (json.message || JSON.stringify(json)) : text;
+      throw new Error(`HTTP ${res.status}：${msg}`);
+    }
+    state.raw = Array.isArray(json) ? json : [];
+    state.lastFetch = new Date();
+    const rem = res.headers.get('x-requests-remaining');
+    const used = res.headers.get('x-requests-used');
+    const last = res.headers.get('x-requests-last');
+    let quota = [rem&&`剩余额度 ${rem}`, used&&`已用 ${used}`, last&&`本次消耗 ${last}`].filter(Boolean).join('｜');
+    setStatus(`成功拉取 ${state.raw.length} 场。${quota ? '<br>'+quota : ''}<br>最后更新：${state.lastFetch.toLocaleTimeString('zh-CN')}`, 'ok');
+    render(state.raw);
+  }catch(err){
+    setStatus(`拉取失败：${err.message}<br><br>建议：先点“获取可用足球赛事”确认 sport key；如果是网络/CORS 报错，需要用 Cloudflare Worker 或后端中转。`, 'bad');
+  }finally{
+    $('fetchOdds').disabled = false;
+  }
+}
+
+async function loadSports(){
+  const key = $('apiKey').value.trim();
+  if(!key){ setStatus('请先输入 API Key，然后才能读取可用赛事列表。', 'warn'); return; }
+  const url = `https://api.the-odds-api.com/v4/sports?apiKey=${encodeURIComponent(key)}`;
+  setStatus('正在读取可用赛事列表……');
+  try{
+    const res = await fetch(url);
+    const json = await res.json();
+    if(!res.ok) throw new Error(json.message || `HTTP ${res.status}`);
+    const soccer = (json||[]).filter(s=>String(s.key||'').includes('soccer'));
+    const sel = $('sportKey');
+    sel.innerHTML = soccer.map(s=>`<option value="${s.key}">${s.key}｜${s.title}${s.active?'':'（未开放）'}</option>`).join('') || '<option value="soccer_fifa_world_cup">没有找到足球赛事</option>';
+    const wc = soccer.find(s=>/world.*cup|fifa/i.test(s.key+' '+s.title));
+    if(wc) sel.value = wc.key;
+    setStatus(`找到 ${soccer.length} 个足球赛事。${wc ? '已自动选择 World Cup 相关赛事：'+wc.key : '没有自动识别到世界杯，请手动选择。'}`, soccer.length ? 'ok':'warn');
+  }catch(err){ setStatus('读取赛事失败：'+err.message, 'bad'); }
+}
+
+function demoData(){
+  state.raw = [{
+    sport_key:'soccer_fifa_world_cup', sport_title:'FIFA World Cup', commence_time:new Date(Date.now()+3600*1000*7).toISOString(), home_team:'Brazil', away_team:'Argentina',
+    bookmakers:[
+      {key:'demo_a', title:'DemoBook A', last_update:new Date().toISOString(), markets:[
+        {key:'h2h', outcomes:[{name:'Brazil',price:2.35},{name:'Draw',price:3.10},{name:'Argentina',price:2.85}]},
+        {key:'totals', outcomes:[{name:'Over',point:2.5,price:1.92},{name:'Under',point:2.5,price:1.88}]}
+      ]},
+      {key:'demo_b', title:'DemoBook B', last_update:new Date().toISOString(), markets:[
+        {key:'h2h', outcomes:[{name:'Brazil',price:2.42},{name:'Draw',price:3.05},{name:'Argentina',price:2.75}]},
+        {key:'spreads', outcomes:[{name:'Brazil',point:-0.25,price:2.02},{name:'Argentina',point:0.25,price:1.82}]}
+      ]}
+    ]
+  }];
+  setStatus('当前是演示数据，不是真实盘口。输入 API Key 后点“拉取真实盘口”。','warn');
+  render(state.raw);
+}
+
+function setupAutoRefresh(){
+  clearInterval(state.timer); state.timer=null;
+  const sec = Number($('autoRefresh').value);
+  if(sec>0){
+    state.timer = setInterval(fetchOdds, sec*1000);
+    setStatus(`自动刷新已开启：每 ${sec} 秒。`, 'ok');
+  }
+}
+
+$('fetchOdds').addEventListener('click', fetchOdds);
+$('demo').addEventListener('click', demoData);
+$('loadSports').addEventListener('click', loadSports);
+$('filter').addEventListener('input', ()=>render(state.raw));
+$('autoRefresh').addEventListener('change', setupAutoRefresh);
+$('stopRefresh').addEventListener('click', ()=>{ clearInterval(state.timer); state.timer=null; $('autoRefresh').value='0'; setStatus('自动刷新已停止。'); });
+$('toggleKey').addEventListener('click', ()=>{ $('apiKey').type = $('apiKey').type === 'password' ? 'text' : 'password'; });
+$('copyUrl').addEventListener('click', async()=>{
+  const url = state.endpoint || apiUrl();
+  try{ await navigator.clipboard.writeText(safeUrl(url)); setStatus('已复制当前 API 地址模板（不含真实 Key）。','ok'); }
+  catch{ setStatus('复制失败，你可以手动复制：<br><span class="kbd">'+safeUrl(url)+'</span>','warn'); }
+});
+window.addEventListener('beforeunload',()=>clearInterval(state.timer));
+</script>
+</body>
+</html>
